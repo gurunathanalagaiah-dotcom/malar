@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>மலர் ஆன்லைன் பதிவு மையம் | Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Noto Sans Tamil',sans-serif;background:#FFF8F0;color:#1A1A1A;line-height:1.6;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#FFF8F0}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#CC2200,#FF6600);border-radius:4px}
+
+.header{position:fixed;top:0;left:0;right:0;z-index:50;transition:all .5s;height:72px}
+.header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(20px);box-shadow:0 4px 30px rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.06)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 24px;max-width:1400px;margin:0 auto}
+.header-logo{display:flex;align-items:center;gap:10px}
+.header-logo span{font-size:28px}
+.header-logo h1{font-size:15px;font-weight:800;line-height:1.2;transition:color .3s}
+.header-logo p{font-size:11px;opacity:.8;transition:color .3s}
+.header.scrolled .header-logo h1{color:#CC2200}
+.header.scrolled .header-logo p{color:#666}
+.header-nav{display:flex;align-items:center;gap:4px}
+.header-nav a{padding:8px 16px;border-radius:9999px;font-size:14px;font-weight:600;text-decoration:none;transition:all .3s;color:rgba(255,255,255,.85)}
+.header.scrolled .header-nav a{color:#1A1A1A}
+.header.scrolled .header-nav a:hover{color:#CC2200}
+.header-nav a.active{background:rgba(255,255,255,.15);color:#fff}
+.header.scrolled .header-nav a.active{background:rgba(204,34,0,.08);color:#CC2200}
+.header-phone{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:9999px;font-size:14px;font-weight:700;text-decoration:none;transition:all .3s}
+.header:not(.scrolled) .header-phone{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.header.scrolled .header-phone{background:#CC2200;color:#fff}
+.header-phone:hover{transform:scale(1.05)}
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#CC2200 0%,#FF6F00 50%,#FF6600 100%)}
+.hero-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-particle{position:absolute;width:6px;height:6px;background:rgba(255,255,255,.2);border-radius:50%;animation:floatParticle 4s ease-in-out infinite}
+@keyframes floatParticle{0%,100%{transform:translateY(0) scale(1);opacity:.2}50%{transform:translateY(-40px) scale(1.5);opacity:.6}}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.15;animation:blobMove 15s ease-in-out infinite}
+@keyframes blobMove{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.2)}}
+.hero-content{position:relative;z-index:10;width:100%;max-width:1400px;margin:0 auto;padding:120px 24px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:9999px;color:rgba(255,255,255,.9);font-size:13px;font-weight:600;margin-bottom:24px}
+.hero-badge svg{width:16px;height:16px;color:#FFD700}
+.hero h1{font-size:3.2rem;font-weight:900;color:#fff;line-height:1.15;margin-bottom:24px}
+.hero h1 span{color:#FFD700}
+.hero-subtitle{font-size:1.25rem;color:rgba(255,255,255,.85);margin-bottom:32px;max-width:500px}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;background:#fff;color:#CC2200;border-radius:9999px;font-size:1.1rem;font-weight:800;text-decoration:none;box-shadow:0 10px 40px rgba(0,0,0,.2);transition:all .3s}
+.hero-cta:hover{transform:scale(1.05);box-shadow:0 15px 50px rgba(0,0,0,.3)}
+.hero-cta svg{width:24px;height:24px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:20px;margin-top:32px}
+.hero-trust-item{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.9);font-size:14px;font-weight:600}
+.hero-trust-item svg{width:20px;height:20px;color:#FFD700;flex-shrink:0}
+.hero-card{background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:32px;max-width:400px;margin-left:auto}
+.hero-avatar{width:80px;height:80px;margin:0 auto 16px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px}
+.hero-card h3{color:#fff;font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:4px}
+.hero-card .role{color:rgba(255,255,255,.8);font-size:14px;text-align:center;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.2)}
+.hero-address{color:rgba(255,255,255,.9);font-size:14px;line-height:1.8}
+.hero-address-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.hero-address-item svg{width:18px;height:18px;color:#FFD700;flex-shrink:0;margin-top:2px}
+.hero-address a{color:#fff;font-size:1.1rem;font-weight:700;text-decoration:none}
+.hero-address a:hover{color:#FFD700}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;line-height:0}
+.hero-wave svg{display:block;width:100%;height:auto}
+
+.section{padding:80px 24px;position:relative;overflow:hidden}
+.section-alt{background:#FFF3E8}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:9999px;font-size:13px;font-weight:700;margin-bottom:16px}
+.section-tag-red{background:rgba(204,34,0,.08);color:#CC2200}
+.section-tag-orange{background:rgba(255,102,0,.08);color:#FF6600}
+.section-tag-gold{background:rgba(255,111,0,.08);color:#FF6F00}
+.section-tag-premium{background:rgba(183,28,28,.08);color:#B71C1C}
+.section h2{font-size:2.8rem;font-weight:900;margin-bottom:16px}
+.text-gradient{background:linear-gradient(135deg,#CC2200,#FF6600,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-desc{color:#666;font-size:1.1rem;max-width:600px;margin:0 auto}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;max-width:1400px;margin:0 auto}
+.service-card{background:#fff;border-radius:20px;padding:28px;border:1px solid rgba(0,0,0,.06);box-shadow:0 20px 60px rgba(0,0,0,.06);transition:all .5s;position:relative;overflow:hidden}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(0,0,0,.1);border-color:rgba(204,34,0,.15)}
+.service-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.service-icon svg{width:28px;height:28px;color:#fff}
+.service-card h3{font-size:1rem;font-weight:700;color:#1A1A1A;margin-bottom:8px;line-height:1.4}
+.service-card p{font-size:13px;color:#666;line-height:1.6}
+.service-glow{position:absolute;inset:0;background:linear-gradient(135deg,rgba(204,34,0,.04),rgba(255,102,0,.04));opacity:0;transition:opacity .5s;border-radius:20px;pointer-events:none}
+.service-card:hover .service-glow{opacity:1}
+
+.table-wrap{max-width:1100px;margin:0 auto}
+.table-container{background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.06);overflow:hidden}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-scroll::-webkit-scrollbar{height:6px}
+.table-scroll::-webkit-scrollbar-track{background:#FFF3E8;border-radius:3px}
+.table-scroll::-webkit-scrollbar-thumb{background:#CC2200;border-radius:3px}
+table{width:100%;min-width:700px;border-collapse:collapse}
+thead tr{background:linear-gradient(135deg,#CC2200,#FF6600);color:#fff}
+th{padding:16px 20px;text-align:left;font-size:13px;font-weight:700;white-space:nowrap}
+th:first-child{position:sticky;left:0;z-index:10;background:linear-gradient(135deg,#CC2200,#FF6600)}
+th:not(:first-child){text-align:center}
+td{padding:14px 20px;font-size:13px;border-bottom:1px solid rgba(0,0,0,.05)}
+td:first-child{font-weight:700;color:#1A1A1A;position:sticky;left:0;background:inherit;z-index:5;min-width:180px}
+tr:nth-child(even){background:#fafafa}
+tr:hover{background:rgba(204,34,0,.04)}
+td:nth-child(2){color:#CC2200;font-weight:700;text-align:center}
+td:nth-child(3){color:#FF6600;font-weight:700;text-align:center}
+td:nth-child(4){color:#FF6F00;font-weight:700;text-align:center}
+.table-note{text-align:center;color:#888;font-size:13px;margin-top:20px}
+
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.doc-card{background:#fff;border-radius:20px;padding:24px;border:1px solid rgba(0,0,0,.06);box-shadow:0 20px 60px rgba(0,0,0,.06);transition:all .4s;display:flex;align-items:flex-start;gap:16px;position:relative}
+.doc-card:hover{transform:translateY(-5px);box-shadow:0 30px 80px rgba(0,0,0,.1)}
+.doc-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(255,102,0,.08));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.doc-icon svg{width:24px;height:24px;color:#CC2200}
+.doc-card h4{font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:4px;line-height:1.3}
+.doc-card p{font-size:13px;color:#666}
+.doc-badge{font-size:10px;padding:3px 10px;background:rgba(204,34,0,.08);color:#CC2200;border-radius:9999px;font-weight:700;white-space:nowrap}
+.doc-check{position:absolute;top:16px;right:16px;opacity:0;transition:opacity .3s}
+.doc-card:hover .doc-check{opacity:1}
+
+.prof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.prof-card{background:rgba(255,255,255,.5);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5);border-radius:24px;padding:32px}
+.prof-header{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.prof-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.prof-icon svg{width:24px;height:24px;color:#fff}
+.prof-card h3{font-size:1.15rem;font-weight:700;color:#1A1A1A}
+.prof-chips{display:flex;flex-wrap:wrap;gap:10px}
+.prof-chip{padding:8px 16px;border-radius:9999px;font-size:13px;font-weight:600;transition:all .3s;cursor:default}
+.prof-chip:hover{transform:scale(1.05) translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1100px;margin:0 auto}
+.contact-card{background:#fff;border-radius:24px;padding:32px;border:1px solid rgba(0,0,0,.06);box-shadow:0 20px 60px rgba(0,0,0,.06)}
+.contact-card h3{font-size:1.5rem;font-weight:800;margin-bottom:24px}
+.contact-item{display:flex;align-items:flex-start;gap:16px;padding:20px;border-radius:20px;margin-bottom:16px;transition:all .3s}
+.contact-item:hover{transform:scale(1.02)}
+.contact-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.contact-icon svg{width:24px;height:24px}
+.contact-item p:first-child{font-size:12px;color:#888;margin-bottom:4px}
+.contact-item p:last-child,.contact-item a{font-size:1.1rem;font-weight:700;color:#1A1A1A;text-decoration:none}
+.contact-item a:hover{color:#CC2200}
+.contact-cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px;background:linear-gradient(135deg,#CC2200,#FF6600);color:#fff;border-radius:20px;font-size:1.1rem;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(204,34,0,.3);transition:all .3s;margin-top:8px}
+.contact-cta:hover{transform:scale(1.03);box-shadow:0 15px 40px rgba(204,34,0,.4)}
+.map-placeholder{background:linear-gradient(135deg,#f5f5f5,#e8e8e8);border-radius:20px;height:100%;min-height:450px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.map-grid{position:absolute;inset:0;opacity:.03;background-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px);background-size:40px 40px}
+.map-content{text-align:center;z-index:1}
+.map-content svg{width:64px;height:64px;color:rgba(204,34,0,.2);margin-bottom:16px}
+.map-content p{color:#666;font-weight:600}
+.map-content p:last-child{color:#999;font-size:13px;margin-top:8px}
+
+.footer{position:relative;background:linear-gradient(135deg,#B71C1C,#CC2200);overflow:hidden;padding:60px 24px}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#FFD700,#ffec8b,#FFD700)}
+.footer-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.08}
+.footer-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.footer-logo{font-size:48px;margin-bottom:16px}
+.footer h3{color:#fff;font-size:1.8rem;font-weight:800;margin-bottom:8px}
+.footer > .footer-inner > p{color:rgba(255,255,255,.8);font-size:1.1rem;margin-bottom:32px}
+.footer-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:32px}
+.footer-badge{padding:10px 24px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:9999px;color:#fff;font-size:14px;font-weight:600}
+.footer-badge a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.footer-badge a:hover{color:#FFD700}
+.footer-leader{margin-bottom:32px}
+.footer-leader p:first-child{color:rgba(255,255,255,.6);font-size:13px}
+.footer-leader p:nth-child(2){color:#fff;font-size:1.1rem;font-weight:700}
+.footer-leader p:last-child{color:rgba(255,255,255,.7);font-size:14px}
+.footer-divider{max-width:400px;margin:0 auto 24px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
+.footer-copy{color:rgba(255,255,255,.5);font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px}
+.footer-copy svg{width:14px;height:14px;color:#FFD700;fill:#FFD700}
+
+.floating{position:fixed;bottom:24px;right:24px;z-index:50;display:flex;flex-direction:column;gap:12px}
+.floating-btn{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:all .3s;text-decoration:none}
+.floating-btn:hover{transform:scale(1.1)}
+.floating-btn svg{width:28px;height:28px;color:#fff}
+.floating-whatsapp{background:#25D366;animation:bounceWhatsApp 2.5s ease-in-out infinite;box-shadow:0 8px 24px rgba(37,211,102,.4)}
+.floating-call{background:#FF6600;animation:pulseCall 2s ease-in-out infinite;box-shadow:0 8px 24px rgba(255,102,0,.4)}
+.floating-top{background:#FFD700;box-shadow:0 8px 24px rgba(255,215,0,.4)}
+.floating-top svg{color:#1A1A1A}
+@keyframes bounceWhatsApp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulseCall{0%,100%{box-shadow:0 0 0 0 rgba(255,102,0,.4)}50%{box-shadow:0 0 0 12px rgba(255,102,0,0)}}
+
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#CC2200,#FF6600,#FFD700);z-index:60;transform-origin:left;transform:scaleX(0)}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .7s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:1024px){
+.header-nav{display:none}
+.mobile-toggle{display:block;color:#fff}
+.header.scrolled .mobile-toggle{color:#1A1A1A}
+.hero-content{grid-template-columns:1fr;text-align:center}
+.hero-card{margin:0 auto}
+.hero h1{font-size:2.4rem}
+.prof-grid{grid-template-columns:1fr}
+.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+.hero h1{font-size:1.8rem}
+.section h2{font-size:2rem}
+.services-grid{grid-template-columns:1fr}
+.docs-grid{grid-template-columns:1fr}
+.hero-trust{justify-content:center}
+.hero-subtitle{margin:0 auto 32px}
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <span>🌸</span>
+      <div>
+        <h1>மலர ஆன்லைன் பதிவு மையம</h1>
+        <p>கனிஷ்கா கட்டுமானம நலச் சங்கம</p>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="#hero" class="active">முகப்பு</a>
+      <a href="#services">நலவாரிய சேவைகள்</a>
+      <a href="#benefits">உதவித்தொகைகள்</a>
+      <a href="#documents">ஆவணங்கள</a>
+      <a href="#professions">தொழில வகைகள்</a>
+      <a href="#contact">தொடர்புக்கு</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="tel:9150086906" class="header-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        91500 86906
+      </a>
+      <button class="mobile-toggle" onclick="toggleMobile()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-blob" style="width:400px;height:400px;background:#fff;top:-100px;right:-100px"></div>
+  <div class="hero-blob" style="width:300px;height:300px;background:#FFD700;bottom:-80px;left:-80px;animation-delay:-5s"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+        பதிவு எண்: 159/VPM
+      </div>
+      <h1>தொழிலாளர நல வாரியத்தில <span>உறுப்பினராகி</span> நலன் பெறுங்கள!</h1>
+      <p class="hero-subtitle">அனைத்து நலவாரிய சேவைகளும செய்துதரப்படும</p>
+      <a href="tel:9150086906" class="hero-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        இப்போதே தொடர்பு கொள்ளுங்கள
+      </a>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          அரசு நலவாரிய சேவைகள்
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          விரைவான சேவை
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          நம்பகமான பதிவு
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-avatar">👤</div>
+      <h3>P. முத்து முனீஸ்</h3>
+      <p class="role">தென்காசி மாவட்ட தலைவர</p>
+      <div class="hero-address">
+        <div class="hero-address-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <p>வடக்கு ரதவீதி</p>
+            <p>செண்பக விநாயகர கோவில அருகில</p>
+            <p>வாசுதேவநல்லூர - 627758</p>
+            <p>சிவகிரி தாலுகா, தென்காசி மாவட்டம</p>
+          </div>
+        </div>
+        <div class="hero-address-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:9150086906">91500 86906</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" style="width:100%;height:80px;display:block">
+      <path d="M0,120 C240,100 480,60 720,50 C960,40 1200,70 1440,80 L1440,120 L0,120 Z" fill="#FFF8F0"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-red">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      நலவாரிய சேவைகள்
+    </div>
+    <h2>நலவாரிய <span class="text-gradient">சேவைகள்</span></h2>
+    <p class="section-desc">அனைத்து நலவாரிய சேவைகளும ஒரே இடத்தில - விரைவாகவும நம்பகமாகவும</p>
+  </div>
+  <div class="services-grid">
+<div class="service-card reveal" style="transition-delay:0.0s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#CC2200,#B71C1C)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>புதிய நலவாரிய அட்டை பெற்றுத்தரப்படும</h3>
+      <p>புதிய உறுப்பினர்களுக்கு நலவாரிய அட்டை விரைவாகப் பெற்றுத் தரப்படும</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.05s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#FF6600,#FF6F00)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>பதிவு செய்த அட்டை புதுப்பித்தல</h3>
+      <p>காலாவதியான அட்டைகளை எளிதாக புதுப்பிக்கலாம</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#CC2200,#FF6600)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>குழந்தைகள் பள்ளி / கல்லூரி கல்வி உதவி தொகை விண்ணப்பம</h3>
+      <p>குழந்தைகளின் கல்விக்கு உதவித்தொகை பெறுவதற்கான விண்ணப்பம</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.15000000000000002s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#B71C1C,#CC2200)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>திருமண உதவித்தொகை விண்ணப்பம</h3>
+      <p>திருமண உதவித்தொகை பெறுவதற்கான விண்ணப்ப சேவை</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#FF6600,#FFD700)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>மகப்பேறு உதவித்தொகை விண்ணப்பம</h3>
+      <p>மகப்பேறு உதவித்தொகை பெறுவதற்கான விண்ணப்ப சேவை</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.25s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#FFD700,#FF6600)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>கண் கண்ணாடி உதவித்தொகை விண்ணப்பம</h3>
+      <p>கண் கண்ணாடி உதவித்தொகை பெறுவதற்கான விண்ணப்பம</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.30000000000000004s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#CC2200,#FFD700)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>மாதந்தோறும பென்சன் விண்ணப்பம</h3>
+      <p>60 வயதுக்கு மேற்பட்டவர்களுக்கு மாதாந்திர ஓய்வூதியம</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.35000000000000003s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#B71C1C,#FF6600)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>விபத்து மரணம மற்றும ஊனம உதவித்தொகை</h3>
+      <p>விபத்து மரணம மற்றும ஊனம உதவித்தொகை விண்ணப்ப சேவை</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.4s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#FF6600,#CC2200)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>இயற்கை மரண உதவித்தொகை விண்ணப்பம</h3>
+      <p>இயற்கை மரணத்திற்கான உதவித்தொகை விண்ணப்பம</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.45s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#FFD700,#FF6F00)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>ஓய்வூதியகாரர்களுக்கு உயிர் வாழ் சான்றிதழ</h3>
+      <p>ஓய்வூதியம பெறுபவர்களுக்கு உயிர் வாழ் சான்றிதழ் வழங்கல</p>
+      <div class="service-glow"></div>
+    </div>
+<div class="service-card reveal" style="transition-delay:0.5s">
+      <div class="service-icon" style="background:linear-gradient(135deg,#FF6F00,#FF6600)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>வீடு கட்ட நிதி உதவி விண்ணப்பம</h3>
+      <p>வீடு கட்ட நிதி உதவி பெறுவதற்கான விண்ணப்ப சேவை</p>
+      <div class="service-glow"></div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="benefits">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-orange">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      உதவித்தொகை விவரங்கள
+    </div>
+    <h2>உதவித்தொகை <span class="text-gradient">விவரங்கள</span></h2>
+    <p class="section-desc">வெவ்வேறு நல வாரியங்களுக்கான உதவித்தொகை விவரங்கள</p>
+  </div>
+  <div class="table-wrap reveal">
+    <div class="table-container">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>உதவி வகை</th>
+              <th>கட்டுமான நல வாரியம</th>
+              <th>ஆட்டோ வாகன நல வாரியம</th>
+              <th>உடலுழைப்பு நல வாரியம</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr style="background:#fafafa">
+              <td>6–9 ஆம வகுப்பு</td>
+              <td>₹1000</td>
+              <td>₹1000</td>
+              <td>₹1000</td>
+            </tr>
+<tr style="background:#fff">
+              <td>10 ஆம வகுப்பு</td>
+              <td>₹2400</td>
+              <td>₹1000</td>
+              <td>₹1000</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>10 ஆம வகுப்பு தேர்ச்சி</td>
+              <td>₹2400</td>
+              <td>₹1000</td>
+              <td>₹1000</td>
+            </tr>
+<tr style="background:#fff">
+              <td>11 ஆம வகுப்பு (பெண்)</td>
+              <td>₹3000</td>
+              <td>₹1000</td>
+              <td>₹1000</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>12 ஆம வகுப்பு (பெண்)</td>
+              <td>₹3000</td>
+              <td>₹1500</td>
+              <td>₹1500</td>
+            </tr>
+<tr style="background:#fff">
+              <td>12 ஆம வகுப்பு தேர்ச்சி</td>
+              <td>₹3000</td>
+              <td>₹1500</td>
+              <td>₹1500</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>இளங்கலை</td>
+              <td>₹5000</td>
+              <td>₹4000</td>
+              <td>₹1500</td>
+            </tr>
+<tr style="background:#fff">
+              <td>முதுகலை</td>
+              <td>₹5000</td>
+              <td>₹4000</td>
+              <td>₹4000</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>தொழில்நுட்ப இளங்கலை</td>
+              <td>₹5000</td>
+              <td>₹4000</td>
+              <td>₹4000</td>
+            </tr>
+<tr style="background:#fff">
+              <td>தொழில்நுட்ப முதுகலை</td>
+              <td>₹7000</td>
+              <td>₹6000</td>
+              <td>₹6000</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>Ph.D (வருடத்திற்கு)</td>
+              <td>₹15000</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+<tr style="background:#fff">
+              <td>MBBS / IIT / IIM</td>
+              <td>₹50000</td>
+              <td>₹6000</td>
+              <td>₹6000</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>திருமண உதவி</td>
+              <td>₹20000</td>
+              <td>₹5000 / ₹3000</td>
+              <td>₹5000 / ₹3000</td>
+            </tr>
+<tr style="background:#fff">
+              <td>மகப்பேறு</td>
+              <td>₹18000</td>
+              <td>₹1800</td>
+              <td>₹6000</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>மாதாந்திர ஓய்வூதியம</td>
+              <td>₹1200</td>
+              <td>₹1200</td>
+              <td>₹1200</td>
+            </tr>
+<tr style="background:#fff">
+              <td>கண் கண்ணாடி</td>
+              <td>₹750</td>
+              <td>₹750</td>
+              <td>₹750</td>
+            </tr>
+<tr style="background:#fafafa">
+              <td>விபத்து மரணம</td>
+              <td>₹2,00,000</td>
+              <td>₹2,00,000</td>
+              <td>₹1,25,000</td>
+            </tr>
+<tr style="background:#fff">
+              <td>இயற்கை மரணம</td>
+              <td>₹55,000</td>
+              <td>₹55,000</td>
+              <td>₹35,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="table-note">* மேற்கண்ட தொகைகள் அரசு விதிமுறைகளுக்கு உட்பட மாற்றத்திற்கு உட்படும</p>
+  </div>
+</section>
+<section class="section" id="documents">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-premium">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      தேவையான ஆவணங்கள
+    </div>
+    <h2>உறுப்பினராக சேர <span class="text-gradient">தேவையான ஆவணங்கள</span></h2>
+    <p class="section-desc">உறுப்பினராக சேர்வதற்கு கீழ்கண்ட ஆவணங்களை தயாராக வைத்திருக்க வேண்டும</p>
+  </div>
+  <div class="docs-grid">
+<div class="doc-card reveal" style="transition-delay:0.0s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>ஆதார அட்டை</h4>
+          <span class="doc-badge">கட்டாயம</span>
+        </div>
+        <p>செல் நம்பர இணைத்திருக்க வேண்டும</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.06s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>குடும்ப அட்டை / ஸ்மார்ட் ரேசன் கார்டு</h4>
+          <span class="doc-badge">கட்டாயம</span>
+        </div>
+        <p>செல்லுபடியாகும குடும்ப அட்டை</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.12s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>வாக்காளர அட்டை மற்றும படிப்பு சான்று</h4>
+          <span class="doc-badge">கட்டாயம</span>
+        </div>
+        <p>செல்லுபடியாகும வாக்காளர அடையாள அட்டை</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.18s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>தேசியமயமாக்கப்பட்ட வங்கி புத்தகம</h4>
+          <span class="doc-badge">கட்டாயம</span>
+        </div>
+        <p>உறுப்பினரின் பெயரில வங்கி கணக்கு விவரங்கள</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.24s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>சாதிச்சான்று (SC / ST மட்டும)</h4>
+          
+        </div>
+        <p>SC / ST பிரிவினருக்கு மட்டுமே தேவை</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.3s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>ஓட்டுனர உரிமம (டிரைவர்களுக்கு மட்டும)</h4>
+          
+        </div>
+        <p>ஆட்டோ / வாகன ஓட்டுனர்களுக்கு மட்டுமே தேவை</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.36s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>பாஸ்போர்ட் அளவு புகைப்படம - 2</h4>
+          <span class="doc-badge">கட்டாயம</span>
+        </div>
+        <p>சமீபத்திய புகைப்படங்கள தேவை</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.42s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>வாரிசுதாரர ஆதார அட்டை</h4>
+          <span class="doc-badge">கட்டாயம</span>
+        </div>
+        <p>கணவன் / மனைவி / மகன் / மகள்</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+<div class="doc-card reveal" style="transition-delay:0.48s">
+      <div class="doc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <div style="flex-grow:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
+          <h4>பணிச்சான்று</h4>
+          <span class="doc-badge">கட்டாயம</span>
+        </div>
+        <p>உறுப்பினராக இணைந்தவுடன் சங்கத்தின் மூலம வழங்கப்படும</p>
+      </div>
+      <div class="doc-check">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt" id="professions">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-gold">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      தொழில் வகைகள்
+    </div>
+    <h2>தொழில் <span class="text-gradient">வகைகள்</span></h2>
+    <p class="section-desc">பின்வரும தொழில்களில ஈடுபடுபவர்கள உறுப்பினராகலாம</p>
+  </div>
+  <div class="prof-grid">
+    <div class="prof-card reveal">
+      <div class="prof-header">
+        <div class="prof-icon" style="background:linear-gradient(135deg,#CC2200,#B71C1C)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        </div>
+        <h3>கட்டுமான தொழில் வகைகள்</h3>
+      </div>
+      <div class="prof-chips">
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">கொத்தனார</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">கல் உடைப்பவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">தச்சர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">பெயிண்டர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">கம்பி வளைப்பவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">எலக்ட்ரீசியன்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">மெக்கானிக்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">கிணறு தோண்டுபவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">வெல்டர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">தலைமை கூலியாள்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">கூலியாள்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">காவலாளி</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">பந்தல் கட்டுமானம</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">சொங்கல் சூலை தொழிலாளர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(204,34,0,.08),rgba(183,28,28,.08));color:#CC2200;border:1px solid rgba(204,34,0,.12)">மரம உடைப்பவர</span>
+      </div>
+    </div>
+    <div class="prof-card reveal" style="transition-delay:.15s">
+      <div class="prof-header">
+        <div class="prof-icon" style="background:linear-gradient(135deg,#FF6600,#FF6F00)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3>அமைப்பு சாரா தொழில் வகைகள்</h3>
+      </div>
+      <div class="prof-chips">
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">ஆட்டோ</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">டாக்சி</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">கார</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">வேன்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">டெம்போ</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">லாரி</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">பேருந்து</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">கனரக வாகன ஓட்டுனர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">சுமை ஏற்றுபவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">இறக்குபவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">அப்பளம தயாரிப்பவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">தேங்காய் உரிப்பவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">உணவு நிறுவன தொழிலாளர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">சலவை தொழில்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">முடி திருத்துவோர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">அழகு நிலைய தொழிலாளர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">தெரு வியாபாரிகள்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">பாதையோர வணிகர்கள</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">ரைஸ்மில்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">மாவு ஆலை</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">எண்ணெய் ஆலை</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">மண்பாண்ட தொழில்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">கடைகள்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">நிறுவன பணியாளர்கள</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">தையல் தொழில்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">தீப்பெட்டி தொழில்</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">வீட்டு பணியாளர்கள</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">சைக்கிள் பழுது பார்ப்பவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">ஒலியர்கள</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">வீடியோ / புகைப்படம எடுப்பவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">எலக்ட்ரானிக் பொருட்கள பழுது பார்ப்பவர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">பனைமரம தொழிலாளர</span>
+        <span class="prof-chip" style="background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,111,0,.08));color:#FF6600;border:1px solid rgba(255,102,0,.12)">கைத்தறி தொழிலாளர</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag section-tag-red">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      தொடர்புக்கு
+    </div>
+    <h2>தொடர்புக்கு <span class="text-gradient">வரவேற்கிறோம</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <h3>எங்களை தொடர்பு கொள்ள</h3>
+      <a href="tel:9150086906" class="contact-item" style="background:linear-gradient(135deg,rgba(204,34,0,.05),rgba(255,102,0,.05))">
+        <div class="contact-icon" style="background:#CC2200">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <p>தொலைபேசி</p>
+          <p>91500 86906</p>
+        </div>
+      </a>
+      <div class="contact-item" style="background:linear-gradient(135deg,rgba(255,102,0,.05),rgba(255,215,0,.05))">
+        <div class="contact-icon" style="background:#FF6600">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p>முகவரி</p>
+          <p style="font-size:14px;font-weight:600">வடக்கு ரதவீதி, செண்பக விநாயகர கோவில அருகில<br>வாசுதேவநல்லூர - 627758<br>சிவகிரி தாலுகா, தென்காசி மாவட்டம</p>
+        </div>
+      </div>
+      <div class="contact-item" style="background:linear-gradient(135deg,rgba(255,215,0,.05),rgba(204,34,0,.05))">
+        <div class="contact-icon" style="background:#FFD700">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <p>பணி நேரம</p>
+          <p>திங்கள் - சனி: காலை 9:00 - மாலை 6:00</p>
+        </div>
+      </div>
+      <a href="tel:9150086906" class="contact-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        இப்போதே தொடர்பு கொள்ளுங்கள்
+      </a>
+    </div>
+    <div class="reveal" style="transition-delay:.2s">
+      <div style="background:#fff;border-radius:20px;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.06);height:100%;min-height:450px;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15744.84752884838!2d77.4097!3d9.4000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b06e5c5b5b5b5b5%3A0x5b5b5b5b5b5b5b5b!2sVasudevanallur%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          width="100%" 
+          height="100%" 
+          style="border:0;border-radius:16px;min-height:450px;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="மலர் ஆன்லைன் பதிவு மையம் - வாசுதேவநல்லூர்"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-blob" style="width:300px;height:300px;background:#fff;top:-100px;right:-50px"></div>
+  <div class="footer-blob" style="width:200px;height:200px;background:#FFD700;bottom:-50px;left:-50px"></div>
+  <div class="footer-inner">
+    <div class="footer-logo">🌸</div>
+    <h3>மலர் ஆன்லைன் பதிவு மையம்</h3>
+    <p>கனிஷ்கா கட்டுமானம் (ம) அமைப்பு சாரா தொழிலாளர்கள் நலச் சங்கம்</p>
+    <div class="footer-badges">
+      <div class="footer-badge">பதிவு எண்: 159/VPM</div>
+      <div class="footer-badge">
+        <a href="tel:9150086906">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          91500 86906
+        </a>
+      </div>
+    </div>
+    <div class="footer-leader">
+      <p>தலைவர்</p>
+      <p>P. முத்து முனீஸ்</p>
+      <p>தென்காசி மாவட்ட தலைவர்</p>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">
+      <span>© 2025 கனிஷ்கா கட்டுமானம் நலச் சங்கம்</span>
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </div>
+  </div>
+</footer>
+
+<div class="floating">
+  <a href="https://wa.me/919150086906?text=வணக்கம்.%20தொழிலாளர்%20நல%20வாரிய%20உறுப்பினர்%20பதிவு%20குறித்து%20தகவல்%20தேவை." target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <a href="tel:9150086906" class="floating-btn floating-call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+  <button class="floating-btn floating-top" id="backToTop" onclick="scrollToTop()" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+</div>
+
+<script>
+// Generate particles
+const particlesContainer = document.getElementById('particles');
+for(let i=0;i<25;i++){
+  const p = document.createElement('div');
+  p.className = 'hero-particle';
+  p.style.left = Math.random()*100+'%';
+  p.style.top = Math.random()*100+'%';
+  p.style.animationDelay = Math.random()*4+'s';
+  p.style.animationDuration = (3+Math.random()*3)+'s';
+  particlesContainer.appendChild(p);
+}
+
+// Scroll progress & header
+const header = document.getElementById('header');
+const scrollProgress = document.getElementById('scrollProgress');
+const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', function(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const scrollPercent = scrollTop / docHeight;
+  scrollProgress.style.transform = 'scaleX('+scrollPercent+')';
+
+  if(scrollTop > 50){
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+
+  if(scrollTop > 500){
+    backToTop.style.display = 'flex';
+  } else {
+    backToTop.style.display = 'none';
+  }
+
+  // Active nav
+  const sections = ['hero','services','benefits','documents','professions','contact'];
+  const navLinks = document.querySelectorAll('.header-nav a');
+  let current = 'hero';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= 150) current = id;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#'+current);
+  });
+});
+
+// Reveal on scroll
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+function scrollToTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMobile(){
+  const nav = document.querySelector('.header-nav');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  nav.style.position = 'fixed';
+  nav.style.top = '72px';
+  nav.style.left = '0';
+  nav.style.right = '0';
+  nav.style.bottom = '0';
+  nav.style.background = 'rgba(255,255,255,0.98)';
+  nav.style.backdropFilter = 'blur(20px)';
+  nav.style.flexDirection = 'column';
+  nav.style.alignItems = 'center';
+  nav.style.justifyContent = 'center';
+  nav.style.gap = '16px';
+  nav.style.padding = '40px';
+  nav.style.zIndex = '40';
+  if(nav.style.display === 'flex'){
+    nav.querySelectorAll('a').forEach(a => {
+      a.style.color = '#1A1A1A';
+      a.style.fontSize = '20px';
+      a.style.fontWeight = '700';
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Phone, MapPin, CheckCircle, Sparkles } from "lucide-react";
+import Image from "next/image";
 
 const trustBadges = [
   "அரசு நலவாரிய சேவைகள்",
@@ -159,9 +160,15 @@ export default function Hero() {
               transition={{ type: "spring", stiffness: 300 }}
             >
               {/* Leader Info */}
-              <div className="text-center mb-6 pb-6 border-b border-white/20">
-                <div className="w-20 h-20 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center text-3xl">
-                  👤
+              <div className="text-center mb-6">
+                <div className="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg mb-4">
+                  <Image
+                    src="/images/muthu-munis.jpeg"
+                    alt="P. Muthu Munis"
+                    width={96}
+                    height={96}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-1">
                   P. முத்து முனீஸ்
